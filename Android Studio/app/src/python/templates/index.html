@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>TikTok Downloader Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>TikTok Video Downloader</h1>
+            <p>Tải video TikTok không dính logo (Watermark)</p>
+        </header>
+
+        <section class="card">
+            <label for="folderInput">Thư mục lưu video:</label>
+            <div class="folder-row">
+                <input type="text" id="folderInput" value="{{ output_folder }}" />
+                <button type="button" class="btn-secondary" onclick="saveFolder()">Lưu</button>
+                <button type="button" class="btn-secondary" onclick="openFolder()">Mở</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <label for="urlsInput">Danh sách link TikTok (mỗi link 1 dòng):</label>
+            <textarea id="urlsInput" rows="5" placeholder="Dán link video TikTok vào đây...&#10;https://www.tiktok.com/@user/video/..."></textarea>
+            <div class="action-row">
+                <button type="button" id="downloadBtn" class="btn-primary" onclick="startDownload()">Tải Video Ngay</button>
+                <button type="button" class="btn-secondary" onclick="clearInput()">Xóa Link</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="log-header">
+                <span>Nhật ký tiến trình:</span>
+                <span id="statusBadge" class="badge">Sẵn sàng</span>
+            </div>
+            <pre id="logBox" class="log-box">Chờ nhập link video...</pre>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

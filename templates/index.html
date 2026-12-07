@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>TikTok Video Downloader Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 TikTok Video Downloader</h1>
+
+        <div class="card">
+            <div class="card-title">🔍 Quét Video Từ Kênh TikTok</div>
+            <div class="input-group">
+                <input type="text" id="channel-target" placeholder="Nhập ID kênh (VD: nnasvvv) hoặc Link Kênh TikTok...">
+                <button onclick="scanChannel()">🔍 Quét Kênh</button>
+            </div>
+
+            <div id="scan-results" style="display: none;">
+                <div class="action-bar">
+                    <span class="count-text" id="select-count-info">Đã tìm thấy 0 video</span>
+                    <div class="btn-group">
+                        <button onclick="toggleSelectAll()" class="btn-secondary">☑️ Chọn / Bỏ Chọn Tất Cả</button>
+                        <button onclick="downloadSelectedVideos()">📥 Tải Các Video Đã Chọn</button>
+                    </div>
+                </div>
+                <div class="grid-videos" id="video-grid"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🔗 Hoặc Dán Trực Tiếp Danh Sách Link Video TikTok</div>
+            <textarea id="raw-links" placeholder="Dán danh sách link TikTok tại đây (Mỗi link 1 dòng)..."></textarea>
+            <button onclick="downloadRawLinks()" class="btn-block mt-10">🚀 Tải Ngay Danh Sách Link Trên</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                💻 Nhật Ký Tiến Trình Hệ Thống
+                <button onclick="stopDownload()" class="btn-danger btn-sm ml-auto">🛑 Dừng Tải</button>
+            </div>
+            <div class="log-box" id="log-box">Sẵn sàng hoạt động...</div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
